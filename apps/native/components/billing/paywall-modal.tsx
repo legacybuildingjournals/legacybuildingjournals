@@ -585,7 +585,7 @@ function PlanCard({
 		>
 			<View className="flex-row items-center justify-between">
 				<View className="min-w-0 flex-1 pr-3">
-					<View className="flex-row items-center gap-2">
+					<View className="flex-row flex-wrap items-center gap-2">
 						<Text className="font-semibold text-base text-primary-foreground">
 							{label}
 						</Text>
@@ -608,7 +608,15 @@ function PlanCard({
 						</View>
 					) : null}
 				</View>
-				<Text className="font-semibold text-base text-primary-foreground">
+				{/* Capped and shrink-to-fit, so a long localised price (e.g.
+				    "Rp 479.000,00/yr") can't push the plan name out or run past
+				    the card edge. */}
+				<Text
+					className="max-w-[45%] shrink text-right font-semibold text-base text-primary-foreground"
+					numberOfLines={1}
+					adjustsFontSizeToFit
+					minimumFontScale={0.6}
+				>
 					{price}
 				</Text>
 			</View>

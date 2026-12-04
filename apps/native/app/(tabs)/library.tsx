@@ -8,6 +8,10 @@ import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { GiftHeaderButton } from "@/components/gift/gift-header-button";
 import { JournalListItem } from "@/components/library/journal-list-item";
 import { LibraryEmptyState } from "@/components/library/library-empty-state";
+import {
+	LIBRARY_GUTTER,
+	LibraryShelf,
+} from "@/components/library/library-shelf";
 import { StoryTabs } from "@/components/library/story-tabs";
 import { DashboardScreenHeader } from "@/components/navigation/dashboard-screen-header";
 import { OurStoryEmptyState } from "@/components/sharing/our-story-empty-state";
@@ -58,23 +62,24 @@ export default function LibraryScreen() {
 				right={<GiftHeaderButton />}
 			/>
 
-			{/* SST-10: the Figma library wall (shelves + leaves) sits behind the
-			    list, fixed while the journals scroll over it. */}
+			{/* The panelled wall (same image as web) stays put while the shelves
+			    scroll over it. Each journal stands on its own shelf. */}
 			<View className="flex-1">
 				<Image
-					source={nativeImages.libraryBackground}
-					resizeMode="cover"
+					source={nativeImages.libraryWall}
+					resizeMode="stretch"
 					accessible={false}
 					className="absolute inset-0 h-full w-full"
 				/>
 				<ScrollView
 					className="flex-1"
-					contentContainerClassName="grow px-4 py-6 gap-4"
+					contentContainerClassName="grow gap-4 py-6"
+					contentContainerStyle={{ paddingHorizontal: LIBRARY_GUTTER }}
 					showsVerticalScrollIndicator={false}
 				>
 					<StoryTabs value={storyType} onChange={setStoryType} />
 
-					<View className="mt-2 flex-1 gap-6">
+					<View className="mt-4 flex-1">
 						{journals === undefined ? (
 							<View className="items-center justify-center py-12">
 								<Spinner size="lg" />
@@ -90,7 +95,7 @@ export default function LibraryScreen() {
 							/>
 						) : (
 							journals.map((journal) => (
-								<View key={journal._id}>
+								<LibraryShelf key={journal._id}>
 									<JournalListItem
 										title={journal.title}
 										dateMs={journal.dateMs}
@@ -109,18 +114,18 @@ export default function LibraryScreen() {
 											})
 										}
 									/>
-								</View>
+								</LibraryShelf>
 							))
 						)}
 					</View>
 
 					{hasJournals && storyType !== "our_story" ? (
-						<View className="pt-2 pb-4">
+						<View className="pb-4">
 							<Pressable
 								onPress={goToCreate}
 								accessibilityRole="button"
 								accessibilityLabel="Create journal"
-								className="h-14 items-center justify-center rounded-full border border-border/50 bg-background active:opacity-90"
+								className="h-14 items-center justify-center rounded-full border border-border/50 bg-background active:scale-[0.98] active:opacity-90"
 								style={{
 									shadowColor: "#000",
 									shadowOpacity: 0.2,
