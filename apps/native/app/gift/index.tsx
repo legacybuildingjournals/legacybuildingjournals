@@ -21,6 +21,7 @@ import {
 	GiftHowItWorks,
 	GiftPrimaryButton,
 } from "@/components/gift/gift-parts";
+import { GiftPrice } from "@/components/gift/gift-price";
 import { getGiftProduct } from "@/lib/billing/gift";
 import { useMutationToast } from "@/lib/mutation-toast";
 
@@ -108,17 +109,19 @@ export default function GiftSubscriptionScreen() {
 						<Text className="font-semibold text-[11px] text-primary uppercase tracking-widest">
 							Lifetime subscription access
 						</Text>
-						<View className="mt-3 flex-row items-baseline gap-2 border-border border-b pb-4">
+						<View className="mt-3 border-border border-b pb-4">
 							{priceLabel === undefined || storePrice === undefined ? (
-								<Skeleton className="h-10 w-24 rounded-lg" />
+								<View className="flex-row items-baseline gap-2">
+									<Skeleton className="h-10 w-24 rounded-lg" />
+									<Text className="text-muted-foreground text-sm">
+										one-time payment
+									</Text>
+								</View>
 							) : (
-								<Text className="font-semibold text-4xl text-foreground">
-									{priceLabel}
-								</Text>
+								// Store prices are localised and can be long ("Rp 1.599.000,00"):
+								// GiftPrice moves them to their own line and shrinks to fit.
+								<GiftPrice price={priceLabel} />
 							)}
-							<Text className="text-muted-foreground text-sm">
-								one-time payment
-							</Text>
 						</View>
 						<View className="mt-4 gap-4">
 							{BENEFITS.map((benefit) => (
