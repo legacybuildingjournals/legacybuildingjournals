@@ -2,8 +2,14 @@
 export const nativeImages = {
 	/** Vertical stacked wordmark (book icon above "LEGACY BUILDING"), matches the splash screen. */
 	verticalLogo: require("../assets/images/logo-stacked.png"),
-	/** Warm textured backdrop for the journal library screen. */
-	libraryBackground: require("../assets/images/LibraryBackground.png"),
+	/**
+	 * Library wall: a thin horizontal strip of the panelled wall (same file as
+	 * web). It's uniform top to bottom, so stretching it to the screen height
+	 * looks the same as tiling it.
+	 */
+	libraryWall: require("../assets/images/library-wall.webp"),
+	/** One shelf with its shadow (same file as web); the rest is transparent. */
+	libraryShelf: require("../assets/images/library-shelf.webp"),
 } as const;
 
 /** Remote image URLs for native screens (not design tokens — use global.css for colors). */
