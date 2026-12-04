@@ -50,7 +50,7 @@ export function JournalListItem({
 				elevation: 3,
 			}}
 		>
-			<View className="min-h-0 flex-1 bg-muted p-3">
+			<View className="min-h-0 flex-1 bg-primary/15 p-3">
 				{showImage ? (
 					<Image
 						source={{ uri: coverImageUrl ?? undefined }}
